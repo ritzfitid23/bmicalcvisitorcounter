@@ -3,7 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const admin = require("firebase-admin");
 
-const serviceAccount = require("./bmicalculatorporto-firebase-adminsdk-fbsvc-dcb3f63197.json");
+const serviceAccount = require("./bmicalculatorporto-firebase-adminsdk-fbsvc-b64834582e.json");
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
