@@ -1,9 +1,12 @@
 // backend/server.js
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const admin = require("firebase-admin");
 
-const serviceAccount = require("./serviceAccountKey.json");
+const serviceAccount =
+  JSON.parse(process.env.FIREBASE_CREDENTIAL) ||
+  require("./serviceAccountKey.json");
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
@@ -52,7 +55,7 @@ app.get("/", (req, res) => {
   res.send("Visitor counter API is running");
 });
 
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log("Server running on port", PORT);
 });
